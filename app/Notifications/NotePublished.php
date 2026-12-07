@@ -4,9 +4,9 @@ namespace App\Notifications;
 
 use App\Models\Note;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
-use Illuminate\Contracts\Queue\ShouldQueue;
 
 class NotePublished extends Notification implements ShouldQueue
 {
@@ -28,7 +28,7 @@ class NotePublished extends Notification implements ShouldQueue
             ->subject('New note published')
             ->greeting('Hello!')
             ->line('A new note has been created.')
-            ->line('Note: ' . $this->note->description)
+            ->line('Note: '.$this->note->description)
             ->action('View Notes', url('/notes'))
             ->line('Thank you for using our application!');
     }

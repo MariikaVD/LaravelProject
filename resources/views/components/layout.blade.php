@@ -1,6 +1,5 @@
-
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="uk" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,19 +13,16 @@
 
     <header class="navbar bg-base-200 shadow-md px-6">
         <div class="navbar-start">
-            <a href="/" class="text-2xl font-bold text-primary">
+            <a href="{{ route('home') }}" class="text-2xl font-bold text-primary">
                 My Laravel Site
             </a>
         </div>
 
         <div class="navbar-end gap-2 flex-wrap">
-            <a href="/" class="btn btn-ghost">Home</a>
-            <a href="/about" class="btn btn-ghost">About</a>
-            <a href="/contact" class="btn btn-ghost">Contact</a>
+            <a href="{{ route('home') }}" class="btn btn-ghost">Головна</a>
+            <a href="{{ route('notes.index') }}" class="btn btn-ghost">Нотатки</a>
 
             @auth
-                <a href="/notes" class="btn btn-ghost">Notes</a>
-
                 <span class="font-semibold px-2">
                     {{ Auth::user()->name }}
                 </span>
@@ -34,13 +30,12 @@
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
                     <button type="submit" class="btn btn-error btn-outline">
-                        Log out
+                        Вийти
                     </button>
                 </form>
             @else
-                <a href="/notes" class="btn btn-ghost">Notes</a>
-                <a href="/login" class="btn btn-ghost">Log in</a>
-                <a href="/register" class="btn btn-primary">Register</a>
+                <a href="{{ route('login') }}" class="btn btn-ghost">Увійти</a>
+                <a href="{{ route('register') }}" class="btn btn-primary">Реєстрація</a>
             @endauth
         </div>
     </header>

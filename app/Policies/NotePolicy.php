@@ -4,6 +4,7 @@ namespace App\Policies;
 
 use App\Models\Note;
 use App\Models\User;
+use Illuminate\Auth\Access\Response;
 
 class NotePolicy
 {
@@ -12,9 +13,11 @@ class NotePolicy
         return true;
     }
 
-    public function view(User $user, Note $note): bool
+    public function view(User $user, Note $note): Response
     {
-        return $note->user_id === $user->id;
+        return $note->user->is($user)
+            ? Response::allow()
+            : Response::denyAsNotFound();
     }
 
     public function create(User $user): bool
@@ -22,13 +25,15 @@ class NotePolicy
         return true;
     }
 
-    public function update(User $user, Note $note): bool
+    public function update(User $user, Note $note): Response
     {
-        return $note->user_id === $user->id;
+        return $note->user->is($user)
+            ? Response::allow()
+            : Response::denyAsNotFound();
     }
 
-    public function delete(User $user, Note $note): bool
+    public function delete(User $user, Note $note): Response
     {
-        return $note->user_id === $user->id;
+        return $this->update($user, $note);
     }
 }

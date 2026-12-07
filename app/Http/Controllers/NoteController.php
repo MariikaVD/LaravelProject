@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreNoteRequest;
 use App\Models\Note;
+use App\Notifications\NotePublished;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
-use App\Http\Requests\StoreNoteRequest;
-use App\Notifications\NotePublished;
 
 class NoteController extends Controller
 {
